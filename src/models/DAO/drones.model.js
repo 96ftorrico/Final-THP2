@@ -6,22 +6,24 @@ class Dron {
   }
 
   postDron = async (lectura) => {
-    const result = await this.db
-      .collection("ort_final_tp2")
-      .updateOne(
-        { id: lectura.id },
-        { $set: lectura, fechaActualizacion: new Date() },
-        { upsert: true }
-      );
+    const result = await this.db.collection("ort_final_tp2").updateOne(
+      { id: lectura.id },
+      {
+        $set: {
+          latitud: lectura.latitud,
+          longitud: lectura.longitud,
+          altura: lectura.altura,
+          fechaActualizacion: new Date(),
+        },
+      },
+      { upsert: true },
+    );
 
     return result.acknowledged;
   };
 
-    getDrones = async () => {
-    return await this.db
-      .collection("ort_final_tp2")
-      .find({})
-      .toArray();
+  getDrones = async () => {
+    return await this.db.collection("ort_final_tp2").find({}).toArray();
   };
 }
 
