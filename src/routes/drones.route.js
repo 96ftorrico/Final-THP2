@@ -12,12 +12,12 @@ class Router {
   startRoutes() {
 
     this.router.post(
-      "/drones/add",
+      "/drones",
       validate(schemaLectura),
       this.drones.postDron
     );
 
-    this.router.get("/drones/all", this.drones.getDrones);
+    this.router.get("/drones", this.drones.getDrones);
 
     return this.router;
   }

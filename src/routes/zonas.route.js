@@ -8,7 +8,7 @@ class Router {
   }
 
   startRoutes() {
-    this.router.get("/zonas/all", this.zonas.getZonas);
+    this.router.get("/zonas", this.zonas.getZonas);
 
     return this.router;
   }
